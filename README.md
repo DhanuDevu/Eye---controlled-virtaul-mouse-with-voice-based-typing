@@ -4,5 +4,6 @@ Built a hands-free accessibility tool that controls the cursor via real-time eye
 • Tech Used: Python ,  OpenCV,  MediaPipe,  Speech Recognition, PyAudio, PyAutoGUI
 
 
+
 Built By 
 Dhanush H N
