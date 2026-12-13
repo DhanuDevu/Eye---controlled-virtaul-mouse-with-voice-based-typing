@@ -1,0 +1,16 @@
+venv/
+env/
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.log
+*.tmp
+.vscode/
+# Duplicate folders
+* - Copy/
+
+# Database
+*.db
+
+*.dat

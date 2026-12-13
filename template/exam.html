@@ -1,0 +1,158 @@
+<!-- File: templates/exam.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Exam</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .exam-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .warning-box {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ffeeba;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+        }
+        .options {
+            margin-top: 10px;
+        }
+        .option {
+            display: block;
+            margin: 8px 0;
+        }
+        .buttons {
+            margin-top: 30px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 0 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .end-exam {
+            background-color: #f44336;
+        }
+        .end-exam:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="exam-container">
+        <h1>Online Exam</h1>
+        <div class="warning-box">
+            <p><strong>Important:</strong> Your webcam is monitoring for suspicious behavior. Please stay focused on the exam and avoid excessive head movements or looking away from the screen.</p>
+        </div>
+        
+        <div id="exam-content">
+            <!-- Sample exam questions -->
+            <div class="question">
+                <h3>Question 1:</h3>
+                <p>What is the capital of France?</p>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q1" value="a"> London</label>
+                    <label class="option"><input type="radio" name="q1" value="b"> Paris</label>
+                    <label class="option"><input type="radio" name="q1" value="c"> Rome</label>
+                    <label class="option"><input type="radio" name="q1" value="d"> Berlin</label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h3>Question 2:</h3>
+                <p>Which planet is known as the Red Planet?</p>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q2" value="a"> Earth</label>
+                    <label class="option"><input type="radio" name="q2" value="b"> Mars</label>
+                    <label class="option"><input type="radio" name="q2" value="c"> Jupiter</label>
+                    <label class="option"><input type="radio" name="q2" value="d"> Venus</label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h3>Question 3:</h3>
+                <p>What is the largest mammal on Earth?</p>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q3" value="a"> African Elephant</label>
+                    <label class="option"><input type="radio" name="q3" value="b"> Blue Whale</label>
+                    <label class="option"><input type="radio" name="q3" value="c"> Giraffe</label>
+                    <label class="option"><input type="radio" name="q3" value="d"> Polar Bear</label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button onclick="submitExam()">Submit Answers</button>
+            <button class="end-exam" onclick="endExam()">End Exam</button>
+        </div>
+    </div>
+
+    <script>
+        function submitExam() {
+            alert("Your answers have been submitted!");
+            // In a real implementation, this would send the answers to a server
+        }
+        
+        function endExam() {
+            if (confirm("Are you sure you want to end the exam?")) {
+                // Send request to end the exam
+                fetch('/end_exam', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    window.location.href = "/home";
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+            }
+        }
+        
+        // Listen for warnings
+        function checkWarnings() {
+            fetch('/check_warnings')
+            .then(response => response.json())
+            .then(data => {
+                if (data.warnings > 0) {
+                    alert(`Warning: Suspicious behavior detected! (${data.message})`);
+                }
+            });
+        }
+        
+        // Check for warnings every 5 seconds
+        setInterval(checkWarnings, 5000);
+    </script>
+</body>
+</html>
