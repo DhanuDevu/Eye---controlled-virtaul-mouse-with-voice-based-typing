@@ -32,7 +32,7 @@ eye_controlled_mouse/
 └── .gitignore                 # Ignored files (venv, *.db, *.dat)
 
 
-# Built By 
+# Built By   
 ## Dhanush H N
 
 
