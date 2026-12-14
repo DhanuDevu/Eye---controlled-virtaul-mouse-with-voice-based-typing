@@ -4,7 +4,7 @@ Built a hands-free accessibility tool that controls the cursor via real-time eye
 • Tech Used: Python ,  OpenCV,  MediaPipe,  Speech Recognition, PyAudio, PyAutoGUI
 
 
-# Eye-Controlled Virtual Mouse with Voice-Based Typing
+# Eye-Controlled Virtual Mouse with Voice-Based Typing  
 
 An assistive computer vision and voice automation application that lets users control the mouse cursor using eye movements and type text using voice commands.
 
